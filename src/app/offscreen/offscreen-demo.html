@@ -1,0 +1,85 @@
+<div class="demo-page">
+  <header class="demo-header">
+    <h1>
+      OffscreenCanvas
+      <span>canvas.transferControlToOffscreen() · Web Worker · off-thread rendering</span>
+    </h1>
+    <a
+      class="mdn"
+      href="https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvas"
+      target="_blank"
+      rel="noopener"
+    >MDN Reference ↗</a>
+  </header>
+
+  <div class="demo-body">
+    <!-- Controls ───────────────────────────── -->
+    <aside class="controls-panel">
+
+      <!-- Live metrics -->
+      <div class="control-group">
+        <div class="control-group-title">Live metrics</div>
+        <div class="metric-row">
+          <span class="metric-label">Worker FPS</span>
+          <span class="metric-value worker-fps">{{ workerFps() | number: '1.0-1' }}</span>
+        </div>
+        <div class="metric-row" style="margin-top: 6px">
+          <span class="metric-label">Main thread frames</span>
+          <span class="metric-value main-frames">{{ mainCounter() | number }}</span>
+        </div>
+        <p class="metric-note">
+          The main-thread counter increments in <em>every</em> requestAnimationFrame tick —
+          even while the worker renders. UI stays fully responsive.
+        </p>
+      </div>
+
+      <!-- Palette -->
+      <div class="control-group">
+        <label>Colour palette</label>
+        <div class="btn-group">
+          @for (p of palettes; track p) {
+            <button class="btn" [class.active]="palette() === p"
+                    (click)="setPalette(p)">{{ p }}</button>
+          }
+        </div>
+      </div>
+
+      <!-- Responsiveness demo -->
+      <div class="control-group">
+        <div class="control-group-title">Responsiveness proof</div>
+        <div class="bouncer-track">
+          <div class="bouncer"></div>
+        </div>
+        <p class="metric-note" style="margin-top:6px">
+          This CSS ball animates on the main thread. It stays smooth regardless of worker load.
+        </p>
+      </div>
+
+      <!-- How it works -->
+      <div class="control-group">
+        <div class="control-group-title">How it works</div>
+        <div class="info-chip">
+          <strong>1. transferControlToOffscreen()</strong> — hands the canvas to a Worker; the
+          main thread can no longer draw on it.
+        </div>
+        <div class="info-chip" style="margin-top:6px">
+          <strong>2. worker.postMessage(&#123; canvas &#125;, [canvas])</strong> — transfer (not copy!) the
+          canvas via the structured-clone transferable list.
+        </div>
+        <div class="info-chip" style="margin-top:6px">
+          <strong>3. Inside the worker</strong> — call <code>canvas.getContext('2d')</code> and
+          use <code>requestAnimationFrame</code> normally.
+        </div>
+        <div class="info-chip" style="margin-top:6px">
+          <strong>4. Inline worker</strong> — created with <code>URL.createObjectURL(new Blob(…))</code>
+          so no extra webpack / angular.json config is needed.
+        </div>
+      </div>
+    </aside>
+
+    <!-- Canvas ──────────────────────────────── -->
+    <div class="canvas-panel fill-panel">
+      <canvas #displayCanvas></canvas>
+    </div>
+  </div>
+</div>

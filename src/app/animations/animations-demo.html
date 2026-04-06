@@ -1,0 +1,118 @@
+<div class="demo-page">
+  <header class="demo-header">
+    <h1>
+      Web Animations API
+      <span>Element.animate() · KeyframeEffect · playbackRate · stagger · getAnimations()</span>
+    </h1>
+    <a
+      class="mdn"
+      href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Animations_API"
+      target="_blank"
+      rel="noopener"
+    >MDN Reference ↗</a>
+  </header>
+
+  <div class="demo-body">
+    <!-- Controls ───────────────────────────── -->
+    <aside class="controls-panel">
+
+      <!-- Primary action -->
+      <div class="control-group">
+        <button class="btn primary" (click)="animate()">▶ Animate</button>
+      </div>
+
+      @if (running()) {
+        <div class="control-group">
+          <div class="btn-group">
+            <button class="btn" (click)="pauseAll()">⏸ Pause</button>
+            <button class="btn" (click)="resumeAll()">▶ Resume</button>
+            <button class="btn" (click)="reverseAll()">⟵ Reverse</button>
+            <button class="btn danger" (click)="cancelAll()">✕ Cancel</button>
+          </div>
+        </div>
+      }
+
+      <!-- Effect type -->
+      <div class="control-group">
+        <label>Keyframe effect</label>
+        <div class="btn-group wrap">
+          @for (fx of effects; track fx) {
+            <button class="btn" [class.active]="effect() === fx"
+                    (click)="setEffect(fx)">{{ fx }}</button>
+          }
+        </div>
+      </div>
+
+      <!-- Duration -->
+      <div class="control-group">
+        <label>
+          Duration
+          <span>{{ duration() }} ms</span>
+        </label>
+        <input type="range" min="200" max="3000" step="50"
+               [value]="duration()" (input)="onDurationChange($event)" />
+      </div>
+
+      <!-- Stagger -->
+      <div class="control-group">
+        <label>
+          Stagger delay
+          <span>{{ stagger() }} ms / box</span>
+        </label>
+        <input type="range" min="0" max="200" step="5"
+               [value]="stagger()" (input)="onStaggerChange($event)" />
+      </div>
+
+      <!-- Playback rate -->
+      <div class="control-group">
+        <label>
+          Playback rate
+          <span>{{ playbackRate() | number: '1.1-1' }}×</span>
+        </label>
+        <input type="range" min="0.1" max="4" step="0.1"
+               [value]="playbackRate()" (input)="onRateChange($event)" />
+      </div>
+
+      <!-- Iterations -->
+      <div class="control-group">
+        <label>Iterations</label>
+        <div class="btn-group">
+          <button class="btn" [class.active]="iterCount() === 1" (click)="setIterCount(1)">1×</button>
+          <button class="btn" [class.active]="iterCount() === 3" (click)="setIterCount(3)">3×</button>
+          <button class="btn" [class.active]="iterCount() === 'Infinity'" (click)="setIterCount('Infinity')">∞</button>
+        </div>
+      </div>
+
+      <!-- Live stats -->
+      @if (liveStats()) {
+        <div class="control-group">
+          <div class="stats-chip">{{ liveStats() }}</div>
+        </div>
+      }
+
+      <div class="control-group">
+        <div class="info-chip">
+          <strong>el.animate(keyframes, options)</strong> — returns an <code>Animation</code> object
+        </div>
+        <div class="info-chip" style="margin-top:6px">
+          <strong>delay: i × stagger</strong> — staggers each box's start time
+        </div>
+        <div class="info-chip" style="margin-top:6px">
+          <strong>anim.playbackRate</strong> — adjust speed without recreating
+        </div>
+        <div class="info-chip" style="margin-top:6px">
+          <strong>document.getAnimations()</strong> — inspect live animation state
+        </div>
+      </div>
+    </aside>
+
+    <!-- Box grid ────────────────────────────── -->
+    <div class="canvas-panel box-stage">
+      <div class="boxes-grid">
+        @for (b of boxes; track b) {
+          <div class="anim-box" #box>{{ b + 1 }}</div>
+        }
+      </div>
+    </div>
+  </div>
+</div>

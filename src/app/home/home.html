@@ -1,0 +1,42 @@
+<div class="home">
+  <header class="home-header">
+    <h1>Browser Web APIs</h1>
+    <p class="subtitle">
+      Comprehensive interactive examples of audio, animation, and generative art APIs — sourced
+      from
+      <a href="https://developer.mozilla.org/en-US/docs/Web/API" target="_blank" rel="noopener"
+        >MDN Web Docs ↗</a
+      >
+    </p>
+  </header>
+
+  <section class="cards-grid">
+    @for (api of apis; track api.route) {
+      <a class="api-card" [routerLink]="api.route" [style.--card-accent]="api.accent">
+        <div class="card-icon" [style.background]="api.accent + '22'" [style.color]="api.accent">
+          {{ api.icon }}
+        </div>
+        <h2>{{ api.title }}</h2>
+        <table class="card-table">
+          <tr>
+            <th>Best for</th>
+            <td>{{ api.bestFor }}</td>
+          </tr>
+          <tr>
+            <th>Strength</th>
+            <td>{{ api.strength }}</td>
+          </tr>
+          <tr>
+            <th>Latency</th>
+            <td>{{ api.latency }}</td>
+          </tr>
+          <tr>
+            <th>Pick when</th>
+            <td>{{ api.pickWhen }}</td>
+          </tr>
+        </table>
+        <div class="card-cta">Explore demo →</div>
+      </a>
+    }
+  </section>
+</div>

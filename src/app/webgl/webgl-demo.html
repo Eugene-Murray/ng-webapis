@@ -1,0 +1,96 @@
+<div class="demo-page">
+  <header class="demo-header">
+    <h1>
+      WebGL (via &lt;canvas&gt;)
+      <span>WebGLRenderingContext · GLSL shaders · uniforms · full-screen quad</span>
+    </h1>
+    <a
+      class="mdn"
+      href="https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API"
+      target="_blank"
+      rel="noopener"
+    >MDN Reference ↗</a>
+  </header>
+
+  <div class="demo-body">
+    <!-- Controls ───────────────────────────── -->
+    <aside class="controls-panel">
+      <!-- Play/Pause -->
+      <div class="control-group">
+        <button class="btn primary" [class.active]="!paused()"
+                (click)="togglePaused()">
+          {{ paused() ? '▶ Resume' : '⏸ Pause' }}
+        </button>
+      </div>
+
+      <!-- Palette -->
+      <div class="control-group">
+        <label>Color palette (<code>u_palette</code> uniform)</label>
+        <div class="btn-group">
+          @for (p of palettes; track p) {
+            <button class="btn" [class.active]="palette() === p"
+                    (click)="setPalette(p)">{{ p }}</button>
+          }
+        </div>
+      </div>
+
+      <!-- Speed -->
+      <div class="control-group">
+        <label>
+          Speed (<code>u_speed</code>)
+          <span>{{ speed() | number: '1.1-1' }}×</span>
+        </label>
+        <input type="range" min="0.05" max="3" step="0.05"
+               [value]="speed()" (input)="onSpeedChange($event)" />
+      </div>
+
+      <!-- Complexity -->
+      <div class="control-group">
+        <label>
+          Complexity (<code>u_complexity</code>)
+          <span>{{ complexity() }}</span>
+        </label>
+        <input type="range" min="2" max="30" step="0.5"
+               [value]="complexity()" (input)="onComplexityChange($event)" />
+      </div>
+
+      <!-- Shader source -->
+      <div class="control-group">
+        <div class="control-group-title">Fragment shader (GLSL ES 1.0)</div>
+        <pre class="shader-preview">precision mediump float;
+uniform float u_time;
+uniform vec2  u_resolution;
+uniform float u_speed;
+uniform float u_complexity;
+uniform int   u_palette;
+
+// plasma = sum of sin waves
+float v = sin(uv.x*cx + t)
+        + sin(uv.y*cx + t*0.8)
+        + sin(length(uv-0.5)*cx-t)
+        + ...;
+v = (v/5.0 + 1.0) * 0.5;
+
+// palette switch via u_palette
+gl_FragColor = vec4(color, 1.0);</pre>
+      </div>
+
+      <div class="control-group">
+        <div class="info-chip">
+          <strong>Vertex shader:</strong> positions a full-screen quad (6 vertices = 2 triangles)
+        </div>
+        <div class="info-chip" style="margin-top:6px">
+          <strong>Fragment shader:</strong> runs once per pixel — all animation lives in GLSL
+        </div>
+        <div class="info-chip" style="margin-top:6px">
+          <strong>gl.uniform1f / 1i / 2f</strong> — JS → GPU communication
+        </div>
+      </div>
+    </aside>
+
+    <!-- Canvas ──────────────────────────────── -->
+    <div class="canvas-panel fill-panel">
+      <canvas #glCanvas></canvas>
+    </div>
+  </div>
+</div>

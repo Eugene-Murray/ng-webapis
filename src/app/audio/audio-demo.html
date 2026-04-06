@@ -1,0 +1,162 @@
+<div class="demo-page">
+  <header class="demo-header">
+    <h1>
+      Web Audio API
+      <span>AudioContext · OscillatorNode · GainNode · BiquadFilterNode · DelayNode · AnalyserNode</span>
+    </h1>
+    <a
+      class="mdn"
+      href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API"
+      target="_blank"
+      rel="noopener"
+      >MDN Reference ↗</a
+    >
+  </header>
+
+  <div class="demo-body">
+    <!-- Controls ─────────────────────────────── -->
+    <aside class="controls-panel">
+      <!-- Play/Stop -->
+      <div class="control-group">
+        <button
+          class="btn primary"
+          [class.danger]="isPlaying()"
+          [class.active]="isPlaying()"
+          (click)="togglePlay()"
+        >
+          {{ isPlaying() ? '■ Stop' : '▶ Play' }}
+        </button>
+      </div>
+
+      <!-- Waveform -->
+      <div class="control-group">
+        <label>Oscillator waveform</label>
+        <div class="btn-group">
+          @for (wf of waveforms; track wf) {
+            <button
+              class="btn"
+              [class.active]="waveform() === wf"
+              (click)="setWaveform(wf)"
+            >{{ wf }}</button>
+          }
+        </div>
+      </div>
+
+      <!-- Frequency -->
+      <div class="control-group">
+        <label>
+          Frequency
+          <span>{{ frequency() | number: '1.0-0' }} Hz</span>
+        </label>
+        <input type="range" min="20" max="2000" step="1"
+               [value]="frequency()" (input)="onFreqChange($event)" />
+      </div>
+
+      <!-- Note keyboard -->
+      <div class="control-group">
+        <label>Note presets</label>
+        <div class="note-grid">
+          @for (note of notePresets; track note.label) {
+            <button
+              class="btn note-btn"
+              [class.active]="frequency() === note.freq"
+              (click)="playNote(note.freq)"
+            >{{ note.label }}</button>
+          }
+        </div>
+      </div>
+
+      <!-- Volume -->
+      <div class="control-group">
+        <label>
+          Volume (GainNode)
+          <span>{{ (volume() * 100) | number: '1.0-0' }}%</span>
+        </label>
+        <input type="range" min="0" max="1" step="0.01"
+               [value]="volume()" (input)="onVolumeChange($event)" />
+      </div>
+
+      <div class="control-group-title">BiquadFilterNode</div>
+
+      <!-- Filter type -->
+      <div class="control-group">
+        <label>Filter type</label>
+        <div class="btn-group">
+          @for (ft of filterTypes; track ft) {
+            <button class="btn" [class.active]="filterType() === ft"
+              (click)="setFilterType(ft)">{{ ft }}</button>
+          }
+        </div>
+      </div>
+
+      <!-- Filter frequency -->
+      <div class="control-group">
+        <label>
+          Cutoff frequency
+          <span>{{ filterFreq() | number: '1.0-0' }} Hz</span>
+        </label>
+        <input type="range" min="20" max="20000" step="10"
+               [value]="filterFreq()" (input)="onFilterFreqChange($event)" />
+      </div>
+
+      <!-- Filter Q -->
+      <div class="control-group">
+        <label>
+          Resonance (Q)
+          <span>{{ filterQ() | number: '1.1-1' }}</span>
+        </label>
+        <input type="range" min="0.1" max="30" step="0.1"
+               [value]="filterQ()" (input)="onFilterQChange($event)" />
+      </div>
+
+      <div class="control-group-title">DelayNode</div>
+
+      <!-- Delay time -->
+      <div class="control-group">
+        <label>
+          Delay time
+          <span>{{ delayTime() | number: '1.2-2' }} s</span>
+        </label>
+        <input type="range" min="0" max="1" step="0.01"
+               [value]="delayTime()" (input)="onDelayTimeChange($event)" />
+      </div>
+
+      <!-- Delay feedback -->
+      <div class="control-group">
+        <label>
+          Feedback gain
+          <span>{{ (delayFeedback() * 100) | number: '1.0-0' }}%</span>
+        </label>
+        <input type="range" min="0" max="0.95" step="0.01"
+               [value]="delayFeedback()" (input)="onDelayFeedbackChange($event)" />
+      </div>
+    </aside>
+
+    <!-- Visualisations ─────────────────────── -->
+    <div class="canvas-panel audio-viz">
+      <div class="canvas-label">AnalyserNode — Frequency spectrum (getByteFrequencyData)</div>
+      <canvas #freqCanvas width="700" height="200"></canvas>
+
+      <div class="canvas-label" style="margin-top: 8px">
+        AnalyserNode — Oscilloscope (getByteTimeDomainData)
+      </div>
+      <canvas #waveCanvas width="700" height="120"></canvas>
+
+      <!-- Audio graph diagram -->
+      <div class="audio-graph">
+        <div class="graph-title">Audio routing graph</div>
+        <div class="graph-nodes">
+          <div class="graph-node src">OscillatorNode<br /><small>{{ waveform() }} · {{ frequency() | number:'1.0-0' }} Hz</small></div>
+          <div class="graph-arrow">→</div>
+          <div class="graph-node">GainNode<br /><small>{{ (volume()*100)|number:'1.0-0' }}%</small></div>
+          <div class="graph-arrow">→</div>
+          <div class="graph-node">BiquadFilter<br /><small>{{ filterType() }} · {{ filterFreq()|number:'1.0-0' }} Hz</small></div>
+          <div class="graph-arrow">→</div>
+          <div class="graph-node">AnalyserNode</div>
+          <div class="graph-arrow">→</div>
+          <div class="graph-node dest">AudioDestination<br /><small>🔊 speakers</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

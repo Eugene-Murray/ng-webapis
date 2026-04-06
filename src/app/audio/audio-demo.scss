@@ -1,0 +1,74 @@
+.audio-viz {
+  canvas {
+    width: 100%;
+    height: auto;
+    max-height: 220px;
+  }
+}
+
+.note-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+}
+
+.note-btn {
+  padding: 5px 4px;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+// Audio graph diagram
+.audio-graph {
+  margin-top: 12px;
+  padding: 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.graph-title {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.graph-nodes {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.graph-node {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 11px;
+  text-align: center;
+  white-space: nowrap;
+  line-height: 1.4;
+
+  small {
+    color: var(--text-muted);
+    font-size: 10px;
+  }
+
+  &.src {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  &.dest {
+    border-color: var(--green);
+    color: var(--green);
+  }
+}
+
+.graph-arrow {
+  color: var(--text-muted);
+  font-size: 14px;
+}
